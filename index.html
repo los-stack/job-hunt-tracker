@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Hunt Tracker 2026</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="main-header">
+        <h1>My Job Tracker</h1>
+        <button id="add-btn" class="add-button">+ Додати вакансію</button>
+    </header>
+
+    <main>
+        <section class="column" id="wishlict">
+            <h2 class="column-title">📋 Планую <span class="count" id="count-wishlist">0</span></h2>
+            <div class="task-container" id="col-wishlist">
+
+            </div>
+        </section>
+
+        <section class="column" id="interview">
+            <h2 class="column-title">💬 Співбесіда <span class="count" id="count-interview">0</span></h2>
+            <div class="task-container" id="col-interview">
+            </div>
+        </section>
+
+        <section class="column" id="done">
+            <h2 class="column-title">✅ Офер / ❌ Відмова <span class="count" id="count-done">0</span></h2>
+            <div class="task-container" id="col-done">
+            </div>
+        </section>
+    </main>
+
+    <div id="modal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2>Нова вакансія</h2>
+            <form id="job-form">
+                <input type="text" id="position" placeholder="Позиція" required>
+                <input type="text" id="company" placeholder="Компанія" required>
+                <button type="submit">Зберегти</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
