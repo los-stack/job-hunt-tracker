@@ -7,9 +7,12 @@ const wishlistColumn = document.getElementById('col-wishlist');
 document.addEventListener('DOMContentLoaded', loadFromLocalStorage);
 
 let draggedCard = null;
+let editingCard = null;
 
 // Modal logic
 addBtn.addEventListener('click', () => {
+    editingCard = null; 
+    jobForm.reset();
     modal.classList.add('active');
     modal.classList.remove('hidden');
 });
@@ -28,20 +31,25 @@ modal.addEventListener('click', (e) => {
 
 // Add new job
 jobForm.addEventListener('submit', (e) => {
-    e.preventDefault(); 
+    e.preventDefault();
 
     const position = document.getElementById('position').value;
     const company = document.getElementById('company').value;
-    
-    const card = createCardElement(position, company);
-    
-    wishlistColumn.appendChild(card);
 
+    if (editingCard) {
+        editingCard.querySelector('.card-title').innerText = position;
+        editingCard.querySelector('.company-name').innerText = company;
+        
+        editingCard = null;
+    } else {
+        const card = createCardElement(position, company);
+        wishlistColumn.appendChild(card);
+    }
+
+    saveToLacalStorage();
     jobForm.reset();
     modal.classList.remove('active');
     setTimeout(() => modal.classList.add('hidden'), 300);
-
-    saveToLacalStorage();
 });
 
 // Function factory
@@ -68,6 +76,16 @@ function createCardElement(position, company, initialDate = null) {
             div.remove(); 
             saveToLacalStorage(); 
         }
+    });
+
+    div.addEventListener('dblclick', () => {
+        editingCard = div;
+        
+        document.getElementById('position').value = div.querySelector('.card-title').innerText;
+        document.getElementById('company').value = div.querySelector('.company-name').innerText;
+        
+        modal.classList.add('active');
+        modal.classList.remove('hidden');
     });
 
     attachDragEvents(div);
