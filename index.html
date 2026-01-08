@@ -4,50 +4,218 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Job Hunt Tracker 2026</title>
+    <title>Job Tracker Pro</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,
+          %3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E
+          %3Crect x='3' y='7' width='18' height='12' rx='2' ry='2' fill='%23111111'/%3E
+          %3Crect x='9' y='4' width='6' height='3' rx='1' ry='1' fill='%23111111'/%3E
+          %3Cpath d='M3 11h18v2H3z' fill='%23ffffff'/%3E
+          %3C/svg%3E">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
-
     <header class="main-header">
-        <h1>My Job Tracker</h1>
-        <button id="add-btn" class="add-button">+ Додати вакансію</button>
+        <div class="header-left">
+            <h1>💼 Job Tracker Pro</h1>
+            <div class="stats-bar">
+                <div class="stat-item">
+                    <span class="stat-label">Всього</span>
+                    <span class="stat-value" id="total-count">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Цього тижня</span>
+                    <span class="stat-value" id="week-count">0</span>
+                </div>
+                <div class="stat-item success">
+                    <span class="stat-label">Офери</span>
+                    <span class="stat-value" id="offer-count">0</span>
+                </div>
+            </div>
+        </div>
+        <div class="header-actions">
+            <div class="search-box">
+                <input type="text" id="search-input" placeholder="Пошук вакансій..." autocomplete="off">
+            </div>
+            <button id="filter-btn" class="icon-button" title="Фільтри">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="4" y1="6" x2="20" y2="6"></line>
+                    <line x1="4" y1="12" x2="20" y2="12"></line>
+                    <line x1="4" y1="18" x2="20" y2="18"></line>
+                    <circle cx="8" cy="6" r="2"></circle>
+                    <circle cx="16" cy="12" r="2"></circle>
+                    <circle cx="12" cy="18" r="2"></circle>
+                </svg>
+            </button>
+            <button id="export-btn" class="icon-button" title="Експорт">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="7 10 12 15 17 10"></polyline>
+                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+            </button>
+            <button id="add-btn" class="add-button">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="12" y1="5" x2="12" y2="19"></line>
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+                Додати вакансію
+            </button>
+        </div>
     </header>
 
-    <main>
-        <section class="column" id="wishlict">
-            <h2 class="column-title">📋 Планую <span class="count" id="count-wishlist">0</span></h2>
-            <div class="task-container" id="col-wishlist">
-
+    <main class="board">
+        <section class="column" data-status="wishlist">
+            <div class="column-header">
+                <div class="column-title-wrapper">
+                    <span class="column-icon">💭</span>
+                    <h2 class="column-title">Wishlist</h2>
+                    <span class="count" id="count-wishlist">0</span>
+                </div>
             </div>
+            <div class="task-container" id="col-wishlist"></div>
         </section>
 
-        <section class="column" id="interview">
-            <h2 class="column-title">💬 Співбесіда <span class="count" id="count-interview">0</span></h2>
-            <div class="task-container" id="col-interview">
+        <section class="column" data-status="applied">
+            <div class="column-header">
+                <div class="column-title-wrapper">
+                    <span class="column-icon">📤</span>
+                    <h2 class="column-title">Applied</h2>
+                    <span class="count" id="count-applied">0</span>
+                </div>
             </div>
+            <div class="task-container" id="col-applied"></div>
         </section>
 
-        <section class="column" id="done">
-            <h2 class="column-title">✅ Офер / ❌ Відмова <span class="count" id="count-done">0</span></h2>
-            <div class="task-container" id="col-done">
+        <section class="column" data-status="interview">
+            <div class="column-header">
+                <div class="column-title-wrapper">
+                    <span class="column-icon">💬</span>
+                    <h2 class="column-title">Interview</h2>
+                    <span class="count" id="count-interview">0</span>
+                </div>
             </div>
+            <div class="task-container" id="col-interview"></div>
+        </section>
+
+        <section class="column" data-status="offer">
+            <div class="column-header">
+                <div class="column-title-wrapper">
+                    <span class="column-icon">🎉</span>
+                    <h2 class="column-title">Offer</h2>
+                    <span class="count" id="count-offer">0</span>
+                </div>
+            </div>
+            <div class="task-container" id="col-offer"></div>
+        </section>
+
+        <section class="column" data-status="rejected">
+            <div class="column-header">
+                <div class="column-title-wrapper">
+                    <span class="column-icon">❌</span>
+                    <h2 class="column-title">Rejected</h2>
+                    <span class="count" id="count-rejected">0</span>
+                </div>
+            </div>
+            <div class="task-container" id="col-rejected"></div>
         </section>
     </main>
 
+    <!-- Add Modal -->
     <div id="modal" class="modal hidden">
         <div class="modal-content">
-            <span class="close-btn">&times;</span>
-            <h2>Нова вакансія</h2>
+            <div class="modal-header">
+                <h2 id="modal-title">Додати вакансію</h2>
+                <button class="close-btn">&times;</button>
+            </div>
             <form id="job-form">
-                <input type="text" id="position" placeholder="Позиція" required>
-                <input type="text" id="company" placeholder="Компанія" required>
-                <button type="submit">Зберегти</button>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="position">Позиція *</label>
+                        <input type="text" id="position" placeholder="Frontend Developer" required autocomplete="off">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="company">Компанія *</label>
+                        <input type="text" id="company" placeholder="Google" required autocomplete="off">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="salary">Зарплата</label>
+                        <input type="text" id="salary" placeholder="$5000 - $7000" autocomplete="off">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="location">Локація</label>
+                        <input type="text" id="location" placeholder="Київ / Remote" autocomplete="off">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="type">Тип роботи</label>
+                        <select id="type">
+                            <option value="remote">🏠 Remote</option>
+                            <option value="office">🏢 Office</option>
+                            <option value="hybrid">🔄 Hybrid</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="priority">Пріоритет</label>
+                        <select id="priority">
+                            <option value="low">Низький</option>
+                            <option value="medium" selected>Середній</option>
+                            <option value="high">Високий</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="link">Посилання на вакансію</label>
+                        <input type="url" id="link" placeholder="https://..." autocomplete="off">
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="notes">Нотатки</label>
+                        <textarea id="notes" placeholder="Додаткова інформація..." rows="3"></textarea>
+                    </div>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="button-secondary" id="cancel-btn">Скасувати</button>
+                    <button type="submit" class="button-primary">Зберегти</button>
+                </div>
             </form>
+        </div>
+    </div>
+
+    <!-- Filter Modal -->
+    <div id="filter-modal" class="modal hidden">
+        <div class="modal-content modal-small">
+            <div class="modal-header">
+                <h2>Фільтри</h2>
+                <button class="close-btn" id="close-filter">&times;</button>
+            </div>
+            <div class="filter-content">
+                <div class="form-group">
+                    <label>Тип роботи</label>
+                    <div class="checkbox-group">
+                        <label><input type="checkbox" value="remote" class="filter-type" checked> Remote</label>
+                        <label><input type="checkbox" value="office" class="filter-type" checked> Office</label>
+                        <label><input type="checkbox" value="hybrid" class="filter-type" checked> Hybrid</label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Пріоритет</label>
+                    <div class="checkbox-group">
+                        <label><input type="checkbox" value="high" class="filter-priority" checked> Високий</label>
+                        <label><input type="checkbox" value="medium" class="filter-priority" checked> Середній</label>
+                        <label><input type="checkbox" value="low" class="filter-priority" checked> Низький</label>
+                    </div>
+                </div>
+                <button id="reset-filters" class="button-secondary full-width">Скинути фільтри</button>
+            </div>
         </div>
     </div>
 
